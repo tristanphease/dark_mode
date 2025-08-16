@@ -1,3 +1,5 @@
 # Dark/Light Mode
 
-This is a repo showing various different ways of implementing dark mode in html/css/javascript
+This is a repo showing some different ways of implementing dark mode in html/css/javascript
+
+Mostly a personal thing to refer to each time I need this.

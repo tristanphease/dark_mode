@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Root element</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link id="main-stylesheet" rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+    <h2>
+        Dark mode with root element
+    </h2>
+    <p>
+
+    </p>
+    <div>
+        <p>Advantages:</p>
+        <ul>
+            <li>Easy to setup a default value</li>
+            <li>Can follow the user's preference for theme</li>
+            <li>Can add other themes</li>
+        </ul>
+        <p>Disadvantages:</p>
+        <ul>
+            <li>Requires duplication in the css file</li>
+        </ul>
+    </div>
+    <div>
+        <span>Choose theme:</span>
+        <span><button class="theme-selector" data-theme="system">System</button></span>
+        <span><button class="theme-selector" data-theme="dark">Dark</button></span>
+        <span><button class="theme-selector" data-theme="light">Light</button></span>
+    </div>
+    <script>
+        function setupTheme() {
+            const themeSelectors = document.getElementsByClassName("theme-selector");
+
+            for (const selector of themeSelectors) {
+                selector.addEventListener("click", () => changeTheme(selector));
+            }
+        }
+
+        function changeTheme(element) {
+            const dataTheme = element.dataset.theme;
+            const rootElement = document.documentElement;
+            if (dataTheme == "system") {
+                delete rootElement.dataset.theme;
+            } else {
+                rootElement.dataset.theme = dataTheme;
+            }
+        }
+
+        setupTheme();
+    </script>
+</body>
+</html>
