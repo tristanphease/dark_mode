@@ -1,6 +1,7 @@
 :root[data-theme="dark"] {
     --bg-color: #1d1d1d;
     --bg-color-2: #383838;
+    --bg-color-3: #070707;
     --primary-color-1: #e4e4e4;
     --primary-color-2: #bebebe;
 }
@@ -8,6 +9,7 @@
 :root[data-theme="light"] {
     --bg-color: #e7e7e7;
     --bg-color-2: #b6b6b6;
+    --bg-color-3: #f5f5f5;
     --primary-color-1: #131313;
     --primary-color-2: #272727;
 }
@@ -16,6 +18,7 @@
     :root:not([data-theme]) {
         --bg-color: #1d1d1d;
         --bg-color-2: #383838;
+        --bg-color-3: #070707;
         --primary-color-1: #e4e4e4;
         --primary-color-2: #bebebe;
     }
@@ -25,6 +28,7 @@
     :root:not([data-theme]) {
         --bg-color: #e7e7e7;
         --bg-color-2: #b6b6b6;
+        --bg-color-3: #f5f5f5;
         --primary-color-1: #131313;
         --primary-color-2: #272727;
     }
@@ -34,4 +38,9 @@
 * {
     background-color: var(--bg-color);
     color: var(--primary-color-1);
+}
+
+button {
+    background-color: var(--bg-color-3);
+    border: 2px solid var(--primary-color-2);
 }
