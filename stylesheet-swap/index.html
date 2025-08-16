@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stylesheet swap</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link id="theme-mode-stylesheet" rel="stylesheet" href="styles/light-mode.css" />
+    <link id="main-stylesheet" rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+<h2>
+    Dark mode with stylesheet swap
+</h2>
+<p>
+    This is using javascript to swap the stylesheets to toggle dark/light mode.
+</p>
+<div>
+    <span>Advantages</span>
+    <ul>
+        <li>Flexible - can easily add other themes</li>
+        <li>Simple to implement</li>
+        <li>Easy to separate out modes</li>
+    </ul>
+    <span>Disadvantages:</span>
+    <ul>
+        <li>Requires loading other stylesheet when needed</li>
+        <li>Flash when loading stylesheet</li>
+    </ul>
+</div>
+<div>
+    <span class="">Toggle mode:</span>
+    <label class="switch-checkbox">
+        <input id="theme-checkbox" type="checkbox" />
+    </label>
+</div>
+<script>
+
+    let darkTheme = false;
+
+    function swapStyleSheets() {
+        let stylesheetElement = document.getElementById("theme-mode-stylesheet");
+        darkTheme = !darkTheme;
+        if (darkTheme) {
+            stylesheetElement.href = "styles/dark-mode.css";
+        } else {
+            stylesheetElement.href = "styles/light-mode.css";
+        }
+    }
+
+    let themeCheckbox = document.getElementById("theme-checkbox");
+    themeCheckbox.addEventListener("change", swapStyleSheets);
+
+</script>
+</body>
+</html>
