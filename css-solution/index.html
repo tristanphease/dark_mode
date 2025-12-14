@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+    <head>
+        <title>CSS styling</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link id="main-stylesheet" rel="stylesheet" href="styles/main.css" />
+    </head>
+    <body>
+        <h2>Dark mode with CSS styling</h2>
+        <p></p>
+        <div>
+            <p>Advantages:</p>
+            <ul>
+                <li>Pure CSS - only need javascript for saving the theme</li>
+                <li>Can follow the user's preference for theme</li>
+            </ul>
+            <p>Disadvantages:</p>
+            <ul>
+                <li>Only light and dark are supported by CSS</li>
+            </ul>
+        </div>
+        <span>Choose theme:</span>
+        <theme-picker aria-level="Theme picker" role="radiogroup">
+            <label>
+                <input id="theme-system" type="radio" name="theme" />
+                System
+            </label>
+            <label>
+                <input id="theme-dark" type="radio" name="theme" />
+                Dark
+            </label>
+            <label>
+                <input id="theme-light" type="radio" name="theme" />
+                Light
+            </label>
+        </theme-picker>
+    </body>
+</html>

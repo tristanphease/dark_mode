@@ -1,0 +1,36 @@
+:root {
+    color-scheme: light dark;
+    &:has(#theme-light:checked) {
+        color-scheme: light;
+    }
+    &:has(#theme-dark:checked) {
+        color-scheme: dark;
+    }
+    --main-color: light-dark(#000, #fff);
+    color: var(--main-color);
+    background-color: light-dark(#eee, #222);
+    --background-color-2: light-dark(#ccc, #444);
+}
+
+theme-picker {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    & input {
+        opacity: 0;
+        position: absolute;
+        pointer-events: none;
+    }
+    & label {
+        border: 2px solid var(--main-color);
+        border-radius: 5px;
+        padding: 5px;
+        &:has(input:checked) {
+            background-color: var(--background-color-2);
+            box-shadow: 2px 2px 0px 0px var(--main-color);
+        }
+        &:hover {
+            box-shadow: 2px 2px 0px 0px var(--main-color);
+        }
+    }
+}
